@@ -1,0 +1,50 @@
+﻿@model List<ShoppingSessionSystem.Web.Models.ViewModels.Shop.ShopViewModel>
+@{
+    ViewData["Title"] = "Shops";
+}
+
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h2>Available Shops</h2>
+            <hr />
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var shop in Model)
+        {
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">@shop.ShopName</h5>
+                            <p class="card-text">
+                            @if (shop.HasActiveSession)
+                            {
+                                        <span class="badge bg-success">Active Session</span>
+                            }
+                            else
+                            {
+                                        <span class="badge bg-secondary">No Active Session</span>
+                            }
+                            </p>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a asp-action="Details" asp-route-id="@shop.ShopId" class="btn btn-primary">View Details</a>
+                        @if (!shop.HasActiveSession)
+                        {
+                                    <a asp-controller="Session" asp-action="Create" asp-route-shopId="@shop.ShopId" 
+                                       class="btn btn-outline-primary">Start Session</a>
+                        }
+                        else
+                        {
+                                    <a asp-controller="Session" asp-action="Details" 
+                                       asp-route-id="@shop.SessionId" 
+                                       class="btn btn-outline-success">Join Session</a>
+                        }
+                        </div>
+                    </div>
+                </div>
+        }
+    </div>
+</div>

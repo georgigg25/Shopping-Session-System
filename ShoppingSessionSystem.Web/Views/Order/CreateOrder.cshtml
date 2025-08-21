@@ -1,0 +1,61 @@
+﻿@model ShoppingSessionSystem.Web.Models.ViewModels.Order.CreateOrderViewModel
+@{
+    ViewData["Title"] = "Create Order";
+}
+
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h2>Create Order for @Model.ShopName</h2>
+            <hr />
+        </div>
+    </div>
+
+    <form asp-action="Create" method="post">
+        <input type="hidden" asp-for="SessionId" />
+        <input type="hidden" asp-for="ShopName" />
+
+        <div class="row">
+            <div class="col-md-8">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Available</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Products.Count; i++)
+                        {
+                                <tr>
+                                    <td>
+                                        <input type="hidden" asp-for="@Model.Products[i].ProductId" />
+                                        <input type="hidden" asp-for="@Model.Products[i].ProductName" />
+                                        <input type="hidden" asp-for="@Model.Products[i].Price" />
+                                    @Model.Products[i].ProductName
+                                    </td>
+                                    <td>@Model.Products[i].Price.ToString("C")</td>
+                                    <td>@Model.Products[i].QuantityAvailable</td>
+                                    <td>
+                                        <input asp-for="@Model.Products[i].SelectedQuantity" type="number" 
+                                               min="0" max="@Model.Products[i].QuantityAvailable" 
+                                               class="form-control" style="width: 80px;" />
+                                    </td>
+                                </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col">
+                <button type="submit" class="btn btn-primary">Submit Order</button>
+                <a asp-controller="Session" asp-action="Details" asp-route-id="@Model.SessionId" 
+                   class="btn btn-secondary">Cancel</a>
+            </div>
+        </div>
+    </form>
+</div>
